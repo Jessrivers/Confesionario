@@ -1,0 +1,43 @@
+<section class="vista">
+  <header class="encabezado">
+    <h1>Clientes</h1>
+    <p>Registro y consulta de clientes de la concesionaria.</p>
+  </header>
+
+  <form class="formulario-simple">
+    <label for="nombreCliente">Nombre:</label>
+    <input id="nombreCliente" type="text" placeholder="Nombre completo" />
+
+    <label for="telefonoCliente">Teléfono:</label>
+    <input id="telefonoCliente" type="text" placeholder="Teléfono" />
+
+    <label for="correoCliente">Correo:</label>
+    <input id="correoCliente" type="email" placeholder="correo@ejemplo.com" />
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Cliente ejemplo</td>
+        <td>000-000-0000</td>
+        <td>cliente@ejemplo.com</td>
+        <td>
+          <button type="button">Editar</button>
+          <button type="button">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

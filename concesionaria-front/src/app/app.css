@@ -1,0 +1,74 @@
+.barra-superior {
+  background: #2e3192;
+  color: #ffffff;
+  padding: 12px 20px;
+}
+
+.contenedor-nav {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.marca-app {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.boton-menu {
+  display: none;
+  background: transparent;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 4px 10px;
+}
+
+.enlaces-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.enlaces-nav a {
+  color: #e0e7ff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.enlaces-nav a.activo,
+.enlaces-nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.enlaces-nav button {
+  background: #ffffff;
+  color: #2e3192;
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .boton-menu {
+    display: block;
+  }
+
+  .enlaces-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .enlaces-nav.abierto {
+    display: flex;
+  }
+}
