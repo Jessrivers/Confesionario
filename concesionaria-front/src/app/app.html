@@ -1,0 +1,32 @@
+<header class="barra-superior">
+  <nav class="contenedor-nav">
+    <a class="marca-app" routerLink="/inicio" (click)="cerrarMenu()">Concesionaria</a>
+
+    <button type="button" class="boton-menu" (click)="alternarMenu()">☰</button>
+
+    <div class="enlaces-nav" [class.abierto]="menuAbierto()">
+      <a routerLink="/inicio" routerLinkActive="activo" (click)="cerrarMenu()">Inicio</a>
+      <a routerLink="/carros" routerLinkActive="activo" (click)="cerrarMenu()">Carros</a>
+      <a routerLink="/comparar" routerLinkActive="activo" (click)="cerrarMenu()">Comparar</a>
+      <a routerLink="/cotizaciones" routerLinkActive="activo" (click)="cerrarMenu()">Cotizaciones</a>
+      <a routerLink="/ubicacion" routerLinkActive="activo" (click)="cerrarMenu()">Ubicación</a>
+      <a routerLink="/preferencias" routerLinkActive="activo" (click)="cerrarMenu()">Preferencias</a>
+
+      @if (rolActual() === 'admin') {
+        <a routerLink="/panel-admin" routerLinkActive="activo" (click)="cerrarMenu()">Panel Admin</a>
+        <a routerLink="/marcas" routerLinkActive="activo" (click)="cerrarMenu()">Marcas</a>
+        <a routerLink="/clientes" routerLinkActive="activo" (click)="cerrarMenu()">Clientes</a>
+        <a routerLink="/vendedores" routerLinkActive="activo" (click)="cerrarMenu()">Vendedores</a>
+        <a routerLink="/ventas" routerLinkActive="activo" (click)="cerrarMenu()">Ventas</a>
+        <a routerLink="/estadisticas" routerLinkActive="activo" (click)="cerrarMenu()">Estadísticas</a>
+      }
+
+      <button type="button" (click)="cambiarRol('usuario')">Modo Usuario</button>
+      <button type="button" (click)="cambiarRol('admin')">Modo Admin</button>
+    </div>
+  </nav>
+</header>
+
+<main class="contenido-principal">
+  <router-outlet />
+</main>

@@ -1,0 +1,37 @@
+<section class="vista">
+  <header class="encabezado">
+    <h1>Ventas</h1>
+    <p>Registra y consulta las ventas realizadas.</p>
+  </header>
+
+  <form class="formulario-simple">
+    <label for="fechaVenta">Fecha:</label>
+    <input id="fechaVenta" type="date" />
+
+    <label for="totalVenta">Total:</label>
+    <input id="totalVenta" type="number" placeholder="0.00" />
+
+    <button type="submit">Registrar venta</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Fecha</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>2026-11-29</td>
+        <td>$340,000</td>
+        <td>
+          <button type="button">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

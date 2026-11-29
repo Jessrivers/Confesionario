@@ -1,0 +1,36 @@
+<section class="vista">
+  <header class="encabezado">
+    <h1>Catálogo de carros</h1>
+    <p>Revisa los vehículos disponibles y haz clic en ver detalle para conocer más.</p>
+  </header>
+
+  <div class="barra-filtro">
+    <label for="buscarCarro">Buscar modelo:</label>
+    <input id="buscarCarro" type="text" placeholder="Ej. Corolla, Civic, Versa..." />
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Modelo</th>
+        <th>Año</th>
+        <th>Color</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Sedán Ejemplo</td>
+        <td>2025</td>
+        <td>Blanco</td>
+        <td>$340,000</td>
+        <td>
+          <a routerLink="/carros/1">Ver detalle</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

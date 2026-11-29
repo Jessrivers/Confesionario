@@ -1,0 +1,21 @@
+<section class="contenedor-vista">
+  <div class="encabezado-vista">
+    <h1>Ubicación de la Concesionaria</h1>
+    <button type="button" (click)="limpiarPuntos()">Limpiar puntos</button>
+  </div>
+
+  <p class="mensaje">{{ mensaje() }}</p>
+
+  <div id="map" class="mapa"></div>
+
+  @if (coordenadas().length > 0) {
+    <div class="lista-coordenadas">
+      <h3>Coordenadas seleccionadas</h3>
+      <ul>
+        @for (punto of coordenadas(); track $index) {
+          <li>Punto {{ $index + 1 }}: {{ punto[0] }}, {{ punto[1] }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>

@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f5f6fa;
+  color: #1f1f2e;
+}
+
+.contenido-principal {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+.vista {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e3e3ea;
+}
+
+.encabezado {
+  margin-bottom: 16px;
+}
+
+.encabezado h1 {
+  margin: 0 0 6px 0;
+  color: #2e3192;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #55556e;
+}
+
+.formulario-simple,
+.barra-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select {
+  padding: 8px 10px;
+  border: 1px solid #b8b8c8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button,
+.boton {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #2e3192;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.boton-secundario,
+button.secundario {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #6f6f8a;
+  color: #ffffff;
+  text-decoration: none;
+  font: inherit;
+}
+
+button.peligro {
+  background: #b3261e;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e3e3ea;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #ececf7;
+}
+
+.acciones,
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.opciones {
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.tarjetas-resumen,
+.graficas,
+.selectores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.tarjeta,
+.caja-grafica,
+.ficha {
+  padding: 16px;
+  border: 1px solid #e3e3ea;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.tarjeta h2,
+.caja-grafica h2,
+.ficha h2 {
+  margin-top: 0;
+  color: #2e3192;
+}
+
+@media (max-width: 640px) {
+  .contenido-principal {
+    padding: 12px;
+  }
+
+  .vista {
+    padding: 14px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .formulario-simple input,
+  .formulario-simple button {
+    width: 100%;
+  }
+}
