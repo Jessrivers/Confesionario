@@ -10,7 +10,6 @@ namespace ConcesionariaAPI.Controllers
         public string Mensaje { get; set; } = null!;
     }
 
-    // Automatización con IA: recomienda carros del inventario real según lo que pide el cliente
     [ApiController]
     [Route("api/Asistente")]
     public class AsistenteController : ControllerBase
@@ -36,7 +35,6 @@ namespace ConcesionariaAPI.Controllers
             if (string.IsNullOrEmpty(apiKey))
                 return StatusCode(500, "Falta configurar la clave de Gemini en la API");
 
-            // Solo carros que no se han vendido
             var carros = await db.Carros.AsNoTracking()
                 .Include(c => c.IdMarcaNavigation)
                 .Include(c => c.IdSucursalNavigation)

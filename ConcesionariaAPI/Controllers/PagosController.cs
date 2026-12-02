@@ -24,7 +24,6 @@ namespace ConcesionariaAPI.Controllers
             this.config = config;
         }
 
-        // Crea la sesión de Stripe Checkout; el precio sale de la BD, nunca del front
         [HttpPost("CrearSesion")]
         public async Task<ActionResult> CrearSesion(SolicitudPago solicitud)
         {
@@ -48,7 +47,7 @@ namespace ConcesionariaAPI.Controllers
                         PriceData = new SessionLineItemPriceDataOptions
                         {
                             Currency = "mxn",
-                            UnitAmount = (long)(carro.Precio * 100), // Stripe cobra en centavos
+                            UnitAmount = (long)(carro.Precio * 100),
                             ProductData = new SessionLineItemPriceDataProductDataOptions
                             {
                                 Name = carro.Modelo + " " + carro.Anio,
@@ -69,7 +68,6 @@ namespace ConcesionariaAPI.Controllers
             return Ok(new { url = sesion.Url });
         }
 
-        // Al regresar de Stripe: se le pregunta a Stripe si se pagó y se registra la venta
         [HttpPost("Confirmar")]
         public async Task<ActionResult<Ventas>> Confirmar(string sessionId)
         {
@@ -80,7 +78,6 @@ namespace ConcesionariaAPI.Controllers
             var noSerie = sesion.Metadata["noSerie"];
             var noCliente = sesion.Metadata["noCliente"];
 
-            // Si recargan la página no se duplica la venta
             var existente = await db.Ventas.AsNoTracking().FirstOrDefaultAsync(v => v.NoSerie == noSerie);
             if (existente is not null)
                 return existente;
@@ -104,7 +101,6 @@ namespace ConcesionariaAPI.Controllers
             return venta;
         }
 
-        // Mismo formato que los datos de ejemplo: VTA0000001
         private async Task<string> SiguienteNoVenta()
         {
             var n = await db.Ventas.CountAsync() + 1;

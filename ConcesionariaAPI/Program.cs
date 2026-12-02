@@ -28,7 +28,6 @@ builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
 builder.Services.AddHttpClient(); 
 
-// La sk_test va en user-secrets, nunca en appsettings ni en git
 Stripe.StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 var app = builder.Build();
