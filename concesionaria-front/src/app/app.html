@@ -12,7 +12,7 @@
       <a routerLink="/ubicacion" routerLinkActive="activo" (click)="cerrarMenu()">Ubicación</a>
       <a routerLink="/asistente" routerLinkActive="activo" (click)="cerrarMenu()">Asistente IA</a>
 
-      @if (servicioAuth.usuario()?.rol === 'Admin') {
+      @if (usuario()?.rol === 'Admin') {
         <a routerLink="/panel-admin" routerLinkActive="activo" (click)="cerrarMenu()">Panel Admin</a>
         <a routerLink="/marcas" routerLinkActive="activo" (click)="cerrarMenu()">Marcas</a>
         <a routerLink="/clientes" routerLinkActive="activo" (click)="cerrarMenu()">Clientes</a>
@@ -21,11 +21,11 @@
         <a routerLink="/estadisticas" routerLinkActive="activo" (click)="cerrarMenu()">Estadísticas</a>
       }
 
-      @if (servicioAuth.usuario()) {
+      @if (usuario()) {
         <button type="button" (click)="cerrarSesion()">Cerrar Sesion</button>
 
       }
-      @if (!servicioAuth.usuario()) {
+      @if (!usuario()) {
         <a routerLink="/login" routerLinkActive="activo" (click)="cerrarMenu()">Iniciar sesión</a>
       }
     </div>

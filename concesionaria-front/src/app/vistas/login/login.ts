@@ -32,7 +32,6 @@ export class Login {
     this.servicioAuth.login(datos).subscribe({
       next: usuario => {
         localStorage.setItem("usuario", JSON.stringify(usuario));
-        this.servicioAuth.usuario.set(usuario);
         this.mensaje.set("Sesión iniciada");
       },
       error: (e : HttpErrorResponse) => this.error.set(mensajeError(e))
@@ -48,7 +47,6 @@ export class Login {
     this.servicioAuth.registro(datos).subscribe({
       next: usuario => {
         localStorage.setItem("usuario", JSON.stringify(usuario));
-        this.servicioAuth.usuario.set(usuario);
         this.mensaje.set("Sesión iniciada");
       },
       error: (e : HttpErrorResponse) => this.error.set(mensajeError(e))
