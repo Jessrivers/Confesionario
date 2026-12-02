@@ -35,4 +35,8 @@ export class Carros implements OnInit {
       error: (e: HttpErrorResponse) => this.error.set(mensajeError(e))
     });
   }
+
+  verDetalle(carro: Carro): void {
+    sessionStorage.setItem("carroSeleccionado", JSON.stringify(carro));
+  }
 }

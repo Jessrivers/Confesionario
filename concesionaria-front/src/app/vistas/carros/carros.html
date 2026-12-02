@@ -34,7 +34,7 @@
           <td>{{ c.color }}</td>
           <td>${{ c.precio }}</td>
           <td>
-            <a routerLink="/carros/{{ c.noSerie }}">Ver detalle</a>
+            <a routerLink="/carros/{{ c.noSerie }}" (click)="verDetalle(c)">Ver detalle</a>
           </td>
         </tr>
       }

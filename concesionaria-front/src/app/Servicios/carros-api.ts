@@ -15,7 +15,4 @@ export class CarrosApi {
         return this.http.get<Carro[]>(`${this.url}/Catalogo`);
     }
 
-    buscar(ns: string): Observable<Carro> {
-        return this.http.get<Carro>(`${this.url}/CarroPorNS?ns=${ns}`);
-    }
 }
