@@ -41,9 +41,13 @@ public partial class ConcesionariaDbContext : DbContext
             entity.Property(e => e.NoSerie)
                 .HasMaxLength(10)
                 .IsUnicode(false);
+            entity.Property(e => e.Cilindros)
+                .HasDefaultValue((byte)4);
             entity.Property(e => e.Color)
                 .HasMaxLength(30)
                 .IsUnicode(false);
+            entity.Property(e => e.Descripcion)
+                .HasMaxLength(1000);
             entity.Property(e => e.Imagen)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -55,6 +59,10 @@ public partial class ConcesionariaDbContext : DbContext
                 .HasMaxLength(10)
                 .IsUnicode(false)
                 .HasDefaultValue("Carro");
+            entity.Property(e => e.Transmision)
+                .HasMaxLength(15)
+                .IsUnicode(false)
+                .HasDefaultValue("Automática");
 
             entity.HasOne(d => d.IdMarcaNavigation).WithMany(p => p.Carros)
                 .HasForeignKey(d => d.IdMarca)

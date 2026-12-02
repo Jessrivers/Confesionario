@@ -23,6 +23,12 @@ public partial class Carros
 
     public byte IdSucursal { get; set; }
 
+    public byte Cilindros { get; set; }
+
+    public string Transmision { get; set; } = null!;
+
+    public string? Descripcion { get; set; }
+
     public virtual Marcas? IdMarcaNavigation { get; set; } = null!;
 
     public virtual Sucursales? IdSucursalNavigation { get; set; } = null!;

@@ -18,36 +18,30 @@ builder.Services.AddCors(opciones =>
     )
 );
 
-// Add services to the container.
-
 builder.Services.AddControllers().AddJsonOptions(
     x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles
 );
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
-builder.Services.AddHttpClient(); 
+builder.Services.AddHttpClient();
 
 Stripe.StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
+else
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("ConcesionariaPolicy");
-
+app.UseAuthorization();
 
 app.MapControllers();
 app.MapHub<UbicacionHub>("/SocketUbicacion");
 
 app.Run();
-
-//dotnet ef dbcontext scaffold "name=SqlServerConnection" Microsoft.EntityFrameworkCore.SqlServer -o Models --no-pluralize --force
