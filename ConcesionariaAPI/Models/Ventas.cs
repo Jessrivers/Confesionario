@@ -17,9 +17,9 @@ public partial class Ventas
 
     public decimal Precio { get; set; }
 
-    public virtual Clientes NoClienteNavigation { get; set; } = null!;
+    public virtual Clientes? NoClienteNavigation { get; set; } = null!;
 
-    public virtual Carros NoSerieNavigation { get; set; } = null!;
+    public virtual Carros? NoSerieNavigation { get; set; } = null!;
 
-    public virtual Vendedores NoVendedorNavigation { get; set; } = null!;
+    public virtual Vendedores? NoVendedorNavigation { get; set; } = null!;
 }

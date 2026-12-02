@@ -33,24 +33,20 @@ namespace ConcesionariaAPI.Controllers
             if (datos.Password.Length < 8)
                 return BadRequest("La contraseña debe tener mínimo 8 caracteres");
             if (await db.Cuentas.AnyAsync(c => c.Correo == datos.Correo))
-                return Conflict("Ese correo ya tiene cuenta");
+                return Conflict("Ya existe una cuenta con el correo indicado");
 
-            // el número de cliente nuevo es el total de clientes + 1 (CLI0000003, CLI0000004...)
             var total = await db.Clientes.CountAsync();
-            var cliente = new Clientes
-            {
-                NoCliente = "CLI" + (total + 1).ToString("D7"),
-                Nombre = "",
-                Apellidos = "",
-                Correo = datos.Correo
-            };
 
-            var cuenta = new Cuentas
-            {
-                Correo = datos.Correo,
-                Rol = "Cliente",
-                NoCliente = cliente.NoCliente
-            };
+            var cliente = new Clientes();
+            cliente.NoCliente = "CLI" + (total + 1).ToString("D7");
+            cliente.Nombre = "";
+            cliente.Apellidos = "";
+            cliente.Correo = datos.Correo;
+
+            var cuenta = new Cuentas();
+            cuenta.Correo = datos.Correo;
+            cuenta.Rol = "Cliente";
+            cuenta.NoCliente = cliente.NoCliente;
             cuenta.PasswordHash = hasher.HashPassword(cuenta, datos.Password);
 
             await db.Clientes.AddAsync(cliente);
@@ -62,7 +58,7 @@ namespace ConcesionariaAPI.Controllers
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginDatos datos)
         {
-            var cuenta = await db.Cuentas.FirstOrDefaultAsync(c => c.Correo == datos.Correo);
+            var cuenta = await db.Cuentas.AsNoTracking().FirstOrDefaultAsync(c => c.Correo == datos.Correo);
             if (cuenta is null)
                 return Unauthorized("Correo o contraseña incorrectos");
 

@@ -1,38 +1,29 @@
 <section class="vista">
   <header class="encabezado">
     <h1>Vendedores</h1>
-    <p>Administra el equipo de ventas del concesionario.</p>
+    <p>Equipo de ventas de la concesionaria.</p>
   </header>
 
-  <form class="formulario-simple">
-    <label for="nombreVendedor">Nombre:</label>
-    <input id="nombreVendedor" type="text" placeholder="Nombre del vendedor" />
-
-    <label for="puestoVendedor">Puesto:</label>
-    <input id="puestoVendedor" type="text" placeholder="Asesor de ventas" />
-
-    <button type="submit">Guardar</button>
-  </form>
+  @if (error()) {
+    <p class="mensaje">{{ error() }}</p>
+  }
 
   <table>
     <thead>
       <tr>
-        <th>No.</th>
+        <th>No. Vendedor</th>
         <th>Nombre</th>
-        <th>Puesto</th>
-        <th>Acciones</th>
+        <th>Correo</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td>Vendedor ejemplo</td>
-        <td>Asesor de ventas</td>
-        <td>
-          <button type="button">Editar</button>
-          <button type="button">Eliminar</button>
-        </td>
-      </tr>
+      @for (v of vendedores(); track v.noVendedor) {
+        <tr>
+          <td>{{ v.noVendedor }}</td>
+          <td>{{ v.nombre }} {{ v.apellidos }}</td>
+          <td>{{ v.correo }}</td>
+        </tr>
+      }
     </tbody>
   </table>
 </section>

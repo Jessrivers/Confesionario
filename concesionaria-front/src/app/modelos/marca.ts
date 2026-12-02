@@ -1,5 +1,6 @@
 export interface Marca {
   id: number;
-  nombre: string;
-  paisOrigen?: string;
+  clave: string;
+  nombreMarca: string;
+  logo: string | null;
 }

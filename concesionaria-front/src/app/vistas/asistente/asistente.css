@@ -1,0 +1,32 @@
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+button {
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.respuesta {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f3f4f6;
+  white-space: pre-wrap;
+  max-width: 600px;
+}

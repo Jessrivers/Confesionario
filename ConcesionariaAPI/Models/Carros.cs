@@ -23,9 +23,9 @@ public partial class Carros
 
     public byte IdSucursal { get; set; }
 
-    public virtual Marcas IdMarcaNavigation { get; set; } = null!;
+    public virtual Marcas? IdMarcaNavigation { get; set; } = null!;
 
-    public virtual Sucursales IdSucursalNavigation { get; set; } = null!;
+    public virtual Sucursales? IdSucursalNavigation { get; set; } = null!;
 
     public virtual Ventas? Ventas { get; set; }
 }

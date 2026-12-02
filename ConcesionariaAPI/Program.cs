@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using ConcesionariaAPI.Models;
 using Microsoft.EntityFrameworkCore;
+using ConcesionariaAPI.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,7 @@ builder.Services.AddCors(opciones =>
         policy.WithOrigins("http://localhost:4200")
               .AllowAnyHeader()
               .AllowAnyMethod()
+              .AllowCredentials()
     )
 );
 
@@ -22,7 +24,12 @@ builder.Services.AddControllers().AddJsonOptions(
     x => x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles
 );
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
+builder.Services.AddHttpClient(); 
+
+// La sk_test va en user-secrets, nunca en appsettings ni en git
+Stripe.StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 var app = builder.Build();
 
@@ -38,7 +45,9 @@ app.UseAuthorization();
 
 app.UseCors("ConcesionariaPolicy");
 
+
 app.MapControllers();
+app.MapHub<UbicacionHub>("/SocketUbicacion");
 
 app.Run();
 

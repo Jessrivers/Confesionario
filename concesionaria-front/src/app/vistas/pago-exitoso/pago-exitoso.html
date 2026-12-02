@@ -1,0 +1,16 @@
+<section class="vista">
+  <h1>Pago en línea</h1>
+
+  @if (venta()) {
+    <p>¡Pago recibido! Tu compra quedó registrada.</p>
+    <p><strong>No. de venta:</strong> {{ venta().noVenta }}</p>
+    <p><strong>Carro:</strong> {{ venta().noSerie }}</p>
+    <p><strong>Total:</strong> {{ venta().precio }} MXN</p>
+  } @else if (error()) {
+    <p>{{ error() }}</p>
+  } @else {
+    <p>Confirmando tu pago...</p>
+  }
+
+  <a routerLink="/carros">← Volver al catálogo</a>
+</section>

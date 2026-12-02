@@ -1,0 +1,17 @@
+@if (mensaje()) {
+    <p>{{mensaje ()}}</p>
+    <a routerLink ="/inicio">Volver al inicio</a>
+}
+<form [formGroup]="form" (ngSubmit)="entrar()">
+  <h2>Iniciar sesión</h2>
+  <label>Correo</label>
+  <input type="email" formControlName="correo">
+  <label>Contraseña</label>
+  <input type="password" formControlName="password">
+  <button type="submit">Entrar</button>
+  <button type="button" (click)="registrarme()">Registrarme</button>
+</form>
+
+@if(error()){
+  <p>{{ error() }}</p>
+}

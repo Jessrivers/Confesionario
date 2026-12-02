@@ -10,9 +10,9 @@
       <a routerLink="/comparar" routerLinkActive="activo" (click)="cerrarMenu()">Comparar</a>
       <a routerLink="/cotizaciones" routerLinkActive="activo" (click)="cerrarMenu()">Cotizaciones</a>
       <a routerLink="/ubicacion" routerLinkActive="activo" (click)="cerrarMenu()">Ubicación</a>
-      <a routerLink="/preferencias" routerLinkActive="activo" (click)="cerrarMenu()">Preferencias</a>
+      <a routerLink="/asistente" routerLinkActive="activo" (click)="cerrarMenu()">Asistente IA</a>
 
-      @if (rolActual() === 'admin') {
+      @if (servicioAuth.usuario()?.rol === 'Admin') {
         <a routerLink="/panel-admin" routerLinkActive="activo" (click)="cerrarMenu()">Panel Admin</a>
         <a routerLink="/marcas" routerLinkActive="activo" (click)="cerrarMenu()">Marcas</a>
         <a routerLink="/clientes" routerLinkActive="activo" (click)="cerrarMenu()">Clientes</a>
@@ -21,8 +21,13 @@
         <a routerLink="/estadisticas" routerLinkActive="activo" (click)="cerrarMenu()">Estadísticas</a>
       }
 
-      <button type="button" (click)="cambiarRol('usuario')">Modo Usuario</button>
-      <button type="button" (click)="cambiarRol('admin')">Modo Admin</button>
+      @if (servicioAuth.usuario()) {
+        <button type="button" (click)="cerrarSesion()">Cerrar Sesion</button>
+
+      }
+      @if (!servicioAuth.usuario()) {
+        <a routerLink="/login" routerLinkActive="activo" (click)="cerrarMenu()">Iniciar sesión</a>
+      }
     </div>
   </nav>
 </header>

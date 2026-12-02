@@ -6,8 +6,13 @@
 
   <div class="barra-filtro">
     <label for="buscarCarro">Buscar modelo:</label>
-    <input id="buscarCarro" type="text" placeholder="Ej. Corolla, Civic, Versa..." />
+    <input id="buscarCarro" name="busqueda" type="text" placeholder="Ej. Corolla, Civic, Versa..."
+      [(ngModel)]="busqueda" />
   </div>
+
+  @if (error()) {
+    <p class="mensaje">{{ error() }}</p>
+  }
 
   <table>
     <thead>
@@ -21,16 +26,18 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td>Sedán Ejemplo</td>
-        <td>2025</td>
-        <td>Blanco</td>
-        <td>$340,000</td>
-        <td>
-          <a routerLink="/carros/1">Ver detalle</a>
-        </td>
-      </tr>
+      @for (c of carrosFiltrados(); track c.noSerie) {
+        <tr>
+          <td>{{ c.noSerie }}</td>
+          <td>{{ c.idMarcaNavigation?.nombreMarca }} {{ c.modelo }}</td>
+          <td>{{ c.anio }}</td>
+          <td>{{ c.color }}</td>
+          <td>${{ c.precio }}</td>
+          <td>
+            <a routerLink="/carros/{{ c.noSerie }}">Ver detalle</a>
+          </td>
+        </tr>
+      }
     </tbody>
   </table>
 </section>

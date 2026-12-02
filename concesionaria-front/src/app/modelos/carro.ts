@@ -1,9 +1,13 @@
 export interface Carro {
-  id: number;
-  marcaId: number;
+  noSerie: string;
   modelo: string;
+  idMarca: number;
+  imagen: string | null;
+  color: string | null;
+  tipo: string;
   anio: number;
   precio: number;
-  color: string;
-  disponible: boolean;
+  idSucursal: number;
+  idMarcaNavigation?: { nombreMarca: string };
+  idSucursalNavigation?: { nombre: string };
 }

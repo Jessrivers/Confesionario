@@ -1,6 +1,6 @@
 export interface Vendedor {
-  id: number;
+  noVendedor: string;
   nombre: string;
-  puesto: string;
-  comisionPorcentaje: number;
+  apellidos: string;
+  correo: string | null;
 }

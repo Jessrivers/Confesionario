@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthApi } from './Servicios/auth-api';
 
 @Component({
   selector: 'app-root',
@@ -9,7 +10,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 })
 export class App {
   menuAbierto = signal(false);
-  rolActual = signal<'usuario' | 'admin'>('usuario');
+  servicioAuth = inject(AuthApi)
 
   alternarMenu(): void {
     this.menuAbierto.update((abierto) => !abierto);
@@ -19,8 +20,9 @@ export class App {
     this.menuAbierto.set(false);
   }
 
-  cambiarRol(rol: 'usuario' | 'admin'): void {
-    this.rolActual.set(rol);
+  cerrarSesion(): void{
+    localStorage.setItem("usuario", "null");
+    this.servicioAuth.usuario.set(null);
     this.cerrarMenu();
   }
 }

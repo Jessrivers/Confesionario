@@ -31,11 +31,16 @@ namespace ConcesionariaAPI.Controllers
             var marca = await _db.Marcas.FindAsync(id);
             if (marca is null)
                 return NotFound();
+            if (archivo is null || archivo.Length == 0)
+                return BadRequest("No se envió ninguna imagen");
 
             Directory.CreateDirectory("wwwroot/imagenes");
-            var ruta = "imagenes/" + marca.Clave + ".jpg";
+            var ruta = "imagenes/" + Path.GetFileName(marca.Clave) + ".jpg";
+
             using (var stream = System.IO.File.Create("wwwroot/" + ruta))
+            {
                 await archivo.CopyToAsync(stream);
+            }
 
             marca.Logo = ruta;
             await _db.SaveChangesAsync();

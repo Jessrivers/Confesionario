@@ -65,7 +65,7 @@ namespace ConcesionariaAPI.Controllers
 
             await db.Carros.AddAsync(carro);
             await db.SaveChangesAsync();
-            //return Ok();
+            
             return CreatedAtAction("GetCarroPorNS", new {ns = carro.NoSerie}, carro);
         }
 
@@ -96,11 +96,16 @@ namespace ConcesionariaAPI.Controllers
             var carro = await db.Carros.FindAsync(ns);
             if (carro is null)
                 return NotFound();
+            if (archivo is null || archivo.Length == 0)
+                return BadRequest("No se envió ninguna imagen");
 
             Directory.CreateDirectory("wwwroot/imagenes");
-            var ruta = "imagenes/" + ns + ".jpg";
+            var ruta = "imagenes/" + Path.GetFileName(ns) + ".jpg";
+
             using (var stream = System.IO.File.Create("wwwroot/" + ruta))
+            {
                 await archivo.CopyToAsync(stream);
+            }
 
             carro.Imagen = ruta;
             await db.SaveChangesAsync();

@@ -7,10 +7,19 @@
   </header>
 
   <div class="ficha">
-    <h2>Modelo de ejemplo (2025)</h2>
-    <p><strong>Precio:</strong> $340,000</p>
-    <p><strong>Color:</strong> Blanco</p>
-    <p><strong>Estado:</strong> Disponible</p>
+    @if (carro()) {
+      <h2>{{ carro()?.idMarcaNavigation?.nombreMarca }} {{ carro()?.modelo }} ({{ carro()?.anio }})</h2>
+      <p><strong>Precio:</strong> ${{ carro()?.precio }}</p>
+      <p><strong>Color:</strong> {{ carro()?.color }}</p>
+      <p><strong>Tipo:</strong> {{ carro()?.tipo }}</p>
+      <p><strong>Sucursal:</strong> {{ carro()?.idSucursalNavigation?.nombre }}</p>
+    }
     <button type="button">Solicitar cotización</button>
+    <button type="button" (click)="comprar()" [disabled]="pagando()">
+      {{ pagando() ? 'Abriendo pago...' : 'Comprar en línea' }}
+    </button>
+    @if (error()) {
+      <p class="mensaje">{{ error() }}</p>
+    }
   </div>
 </section>

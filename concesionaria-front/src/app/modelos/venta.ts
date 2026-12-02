@@ -1,8 +1,11 @@
 export interface Venta {
-  id: number;
-  carroId: number;
-  clienteId: number;
-  vendedorId: number;
+  noVenta: string;
+  noSerie: string;
+  noCliente: string;
+  noVendedor: string;
   fecha: string;
-  total: number;
+  precio: number;
+  noSerieNavigation?: { modelo: string };
+  noClienteNavigation?: { nombre: string; apellidos: string };
+  noVendedorNavigation?: { nombre: string; apellidos: string };
 }

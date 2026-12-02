@@ -1,37 +1,35 @@
 <section class="vista">
   <header class="encabezado">
     <h1>Ventas</h1>
-    <p>Registra y consulta las ventas realizadas.</p>
+    <p>Ventas realizadas en la concesionaria.</p>
   </header>
 
-  <form class="formulario-simple">
-    <label for="fechaVenta">Fecha:</label>
-    <input id="fechaVenta" type="date" />
-
-    <label for="totalVenta">Total:</label>
-    <input id="totalVenta" type="number" placeholder="0.00" />
-
-    <button type="submit">Registrar venta</button>
-  </form>
+  @if (error()) {
+    <p class="mensaje">{{ error() }}</p>
+  }
 
   <table>
     <thead>
       <tr>
-        <th>No.</th>
+        <th>No. Venta</th>
         <th>Fecha</th>
-        <th>Total</th>
-        <th>Acciones</th>
+        <th>Carro</th>
+        <th>Cliente</th>
+        <th>Vendedor</th>
+        <th>Precio</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>1</td>
-        <td>2026-11-29</td>
-        <td>$340,000</td>
-        <td>
-          <button type="button">Eliminar</button>
-        </td>
-      </tr>
+      @for (v of ventas(); track v.noVenta) {
+        <tr>
+          <td>{{ v.noVenta }}</td>
+          <td>{{ v.fecha }}</td>
+          <td>{{ v.noSerieNavigation?.modelo }}</td>
+          <td>{{ v.noClienteNavigation?.nombre }} {{ v.noClienteNavigation?.apellidos }}</td>
+          <td>{{ v.noVendedorNavigation?.nombre }} {{ v.noVendedorNavigation?.apellidos }}</td>
+          <td>${{ v.precio }}</td>
+        </tr>
+      }
     </tbody>
   </table>
 </section>

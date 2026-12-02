@@ -1,6 +1,6 @@
 export interface Cliente {
-  id: number;
+  noCliente: string;
   nombre: string;
-  telefono: string;
-  correo: string;
+  apellidos: string;
+  correo: string | null;
 }
