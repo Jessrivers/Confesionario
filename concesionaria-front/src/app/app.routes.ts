@@ -6,6 +6,7 @@ import { Comparar } from './vistas/comparar/comparar';
 import { Cotizaciones } from './vistas/cotizaciones/cotizaciones';
 import { Ubicacion } from './vistas/ubicacion/ubicacion';
 import { Login } from './vistas/login/login';
+import { AgregarCarro } from './vistas/agregar-carro/agregar-carro';
 
 import { PanelAdmin } from './vistas/panel-admin/panel-admin';
 import { Marcas } from './vistas/marcas/marcas';
@@ -33,5 +34,6 @@ export const routes: Routes = [
   { path: 'pago-exitoso', component: PagoExitoso },
   { path: 'asistente', component: Asistente },
   { path: 'login', component: Login },
+  { path: 'agregar-carro', component: AgregarCarro },
   { path: '**', redirectTo: 'inicio' },
 ];

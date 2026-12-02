@@ -16,6 +16,18 @@ export class CarrosApi {
   obtenerPorSerie(ns: string): Observable<Carro> {
     return this.http.get<Carro>(`${this.url}/CarroPorNS`, {
       params: { ns },
+
+      
     });
+  }
+    crear(carro : Carro) : Observable<Carro>{
+    return this.http.post<Carro>(this.url, carro);
+  }
+    actualizar(ns : string, carro : Carro) : Observable<void>{
+    return this.http.put<void>(`${this.url}?ns=${ns}`, carro);
+  }
+
+  eliminar(ns : string) : Observable<void>{
+    return this.http.delete<void>(`${this.url}?ns=${ns}`);
   }
 }
