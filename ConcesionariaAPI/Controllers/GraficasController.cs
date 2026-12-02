@@ -12,25 +12,32 @@ namespace ConcesionariaAPI.Controllers
     [Route("api/Graficas")]
     public class GraficasController : ControllerBase
     {
-        private readonly ConcesionariaDbContext _db;
+        private readonly ConcesionariaDbContext db;
 
         public GraficasController(ConcesionariaDbContext db)
         {
-            _db = db;
+            this.db = db;
         }
 
         [HttpGet("CarrosPorTipo")]
-        public async Task<IActionResult> GetCarrosPorTipo()
+        public async Task<ActionResult> GetCarrosPorTipo()
         {
-            var carros = await _db.Carros.CountAsync(c => c.Tipo == "Carro");
-            var camionetas = await _db.Carros.CountAsync(c => c.Tipo == "Camioneta");
+            var carros = await db.Carros.CountAsync(c => c.Tipo == "Carro");
+            var camionetas = await db.Carros.CountAsync(c => c.Tipo == "Camioneta");
             return Ok(new { carros, camionetas });
         }
 
         [HttpGet("CarrosPorMarca")]
-        public async Task<IActionResult> GetCarrosPorMarca()
+        public async Task<ActionResult> GetCarrosPorMarca()
         {
-            var datos = await _db.Marcas.Select(m => new { m.NombreMarca, total = m.Carros.Count }).ToListAsync();
+            var datos = await db.Marcas.Select(m => new { m.NombreMarca, total = m.Carros.Count }).ToListAsync();
+            return Ok(datos);
+        }
+
+        [HttpGet("CarrosPorSucursal")]
+        public async Task<ActionResult> GetCarrosPorSucursal()
+        {
+            var datos = await db.Sucursales.Select(s => new { s.Nombre, total = s.Carros.Count }).ToListAsync();
             return Ok(datos);
         }
     }
