@@ -1,20 +1,20 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { environment } from '../../environments/environment.development';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
-
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class PagosApi {
+  private http = inject(HttpClient);
+  private url = `${environment.apiURL}/pagos`;
 
-    private http = inject(HttpClient);
-    private url = `${environment.apiURL}/pagos`;
+  crearSesion(noSerie: string, noCliente: string): Observable<{ url: string }> {
+    return this.http.post<{ url: string }>(`${this.url}/CrearSesion`, { noSerie, noCliente });
+  }
 
-    crearSesion(noSerie: string, noCliente: string): Observable<{ url: string }> {
-        return this.http.post<{ url: string }>(`${this.url}/CrearSesion`, { noSerie, noCliente });
-    }
-
-    confirmar(sessionId: string): Observable<any> {
-        return this.http.post(`${this.url}/Confirmar?sessionId=${sessionId}`, null);
-    }
+  confirmar(sessionId: string): Observable<unknown> {
+    return this.http.post(`${this.url}/Confirmar?sessionId=${encodeURIComponent(sessionId)}`, null);
+  }
 }

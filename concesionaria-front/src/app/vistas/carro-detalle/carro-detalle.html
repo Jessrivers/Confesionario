@@ -1,25 +1,130 @@
-<section class="vista">
-  <a routerLink="/carros">← Volver al catálogo</a>
-
-  <header class="encabezado">
-    <h1>Detalle del carro</h1>
-    <p>Información general y características del vehículo seleccionado.</p>
-  </header>
-
-  <div class="ficha">
-    @if (carro()) {
-      <h2>{{ carro()?.idMarcaNavigation?.nombreMarca }} {{ carro()?.modelo }} ({{ carro()?.anio }})</h2>
-      <p><strong>Precio:</strong> ${{ carro()?.precio }}</p>
-      <p><strong>Color:</strong> {{ carro()?.color }}</p>
-      <p><strong>Tipo:</strong> {{ carro()?.tipo }}</p>
-      <p><strong>Sucursal:</strong> {{ carro()?.idSucursalNavigation?.nombre }}</p>
-    }
-    <button type="button">Solicitar cotización</button>
-    <button type="button" (click)="comprar()" [disabled]="pagando()">
-      {{ pagando() ? 'Abriendo pago...' : 'Comprar en línea' }}
-    </button>
-    @if (error()) {
-      <p class="mensaje">{{ error() }}</p>
-    }
+<section class="container py-4">
+  <div class="mb-3">
+    <a routerLink="/carros" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
+    </a>
   </div>
+
+  <div class="mb-4">
+    <h1 class="h3 mb-1">
+      <i class="bi bi-info-circle-fill me-2 text-primary"></i>Detalle del carro
+    </h1>
+    <p class="text-muted mb-0">
+      Información general y características del vehículo seleccionado.
+    </p>
+  </div>
+
+  @if (cargando()) {
+    <div class="text-center py-5 text-muted">
+      <div class="spinner-border text-primary mb-2" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <div>Cargando vehículo...</div>
+    </div>
+  } @else if (carro(); as c) {
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="row g-4 align-items-center border-bottom pb-4 mb-4">
+          <div class="col-md-5 text-center">
+            @if (c.imagen && !imagenRota()) {
+              <img
+                [src]="c.imagen"
+                [alt]="c.modelo"
+                class="img-fluid rounded border object-fit-cover w-100"
+                style="max-height: 260px;"
+                (error)="imagenRota.set(true)"
+              />
+            } @else {
+              <div class="bg-light rounded border d-flex flex-column align-items-center justify-content-center py-5 text-muted">
+                <i class="bi bi-car-front fs-1 mb-2"></i>
+                <span class="fw-semibold">{{ c.idMarcaNavigation?.nombreMarca }} {{ c.modelo }}</span>
+                <span class="small">Sin foto disponible</span>
+              </div>
+            }
+          </div>
+
+          <div class="col-md-7">
+            <span class="badge text-bg-light border text-dark mb-2">Serie: {{ c.noSerie }}</span>
+            <h2 class="h4 mb-1">
+              {{ c.idMarcaNavigation?.nombreMarca }} {{ c.modelo }} ({{ c.anio }})
+            </h2>
+            <div class="text-muted small mb-2">Tipo: {{ c.tipo }}</div>
+            <div class="h4 text-success fw-bold mb-0">
+              {{ c.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h3 class="h6 text-muted text-uppercase fw-semibold mb-1">Descripción</h3>
+          <p class="mb-0">{{ c.descripcion || 'Sin descripción registrada.' }}</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-md-4">
+            <div class="p-3 bg-light rounded">
+              <div class="text-muted small">Cilindros</div>
+              <div class="fw-semibold">{{ c.cilindros ?? '—' }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div class="p-3 bg-light rounded">
+              <div class="text-muted small">Transmisión</div>
+              <div class="fw-semibold">{{ c.transmision || '—' }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div class="p-3 bg-light rounded">
+              <div class="text-muted small">Color</div>
+              <div class="fw-semibold">{{ c.color || 'No especificado' }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-6">
+            <div class="p-3 bg-light rounded">
+              <div class="text-muted small">Tipo de vehículo</div>
+              <div class="fw-semibold">{{ c.tipo }}</div>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-6">
+            <div class="p-3 bg-light rounded">
+              <div class="text-muted small">Sucursal</div>
+              <div class="fw-semibold">{{ c.idSucursalNavigation?.nombre || 'Sucursal principal' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-primary" (click)="solicitarCotizacion()">
+            <i class="bi bi-calculator me-1"></i>Solicitar cotización
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-success"
+            (click)="comprar()"
+            [disabled]="pagando()"
+          >
+            @if (pagando()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Abriendo pago...
+            } @else {
+              <i class="bi bi-credit-card me-1"></i>Comprar en línea
+            }
+          </button>
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger d-flex align-items-center mt-3 mb-0" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>{{ error() }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning d-flex align-items-center" role="alert">
+      <i class="bi bi-exclamation-circle me-2"></i>
+      <div>No hay un vehículo seleccionado. Vuelve al catálogo para elegir uno.</div>
+    </div>
+  }
 </section>

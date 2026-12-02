@@ -12,7 +12,9 @@ import { mensajeError } from '../../Utils/errores';
 })
 export class Vendedores implements OnInit {
   private servicioVendedores = inject(VendedoresApi);
+
   vendedores = signal<Vendedor[]>([]);
+  cargando = signal(false);
   error = signal('');
 
   ngOnInit(): void {
@@ -20,12 +22,18 @@ export class Vendedores implements OnInit {
   }
 
   cargarVendedores(): void {
+    this.cargando.set(true);
+    this.error.set('');
+
     this.servicioVendedores.listar().subscribe({
-      next: datos => {
+      next: (datos) => {
         this.vendedores.set(datos);
-        this.error.set('');
+        this.cargando.set(false);
       },
-      error: (e : HttpErrorResponse) => this.error.set(mensajeError(e))
+      error: (e: HttpErrorResponse) => {
+        this.error.set(mensajeError(e));
+        this.cargando.set(false);
+      },
     });
   }
 }

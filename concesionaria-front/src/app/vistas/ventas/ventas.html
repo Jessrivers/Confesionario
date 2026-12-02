@@ -1,35 +1,66 @@
-<section class="vista">
-  <header class="encabezado">
-    <h1>Ventas</h1>
-    <p>Ventas realizadas en la concesionaria.</p>
-  </header>
+<section class="container py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+      <h1 class="h3 mb-1">
+        <i class="bi bi-receipt-cutoff me-2 text-primary"></i>Ventas
+      </h1>
+      <p class="text-muted mb-0">Ventas realizadas en la concesionaria.</p>
+    </div>
+    <button type="button" class="btn btn-outline-secondary btn-sm align-self-start align-self-md-auto" (click)="cargarVentas()">
+      <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+    </button>
+  </div>
 
   @if (error()) {
-    <p class="mensaje">{{ error() }}</p>
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>{{ error() }}</div>
+    </div>
   }
 
-  <table>
-    <thead>
-      <tr>
-        <th>No. Venta</th>
-        <th>Fecha</th>
-        <th>Carro</th>
-        <th>Cliente</th>
-        <th>Vendedor</th>
-        <th>Precio</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (v of ventas(); track v.noVenta) {
-        <tr>
-          <td>{{ v.noVenta }}</td>
-          <td>{{ v.fecha }}</td>
-          <td>{{ v.noSerieNavigation?.modelo }}</td>
-          <td>{{ v.noClienteNavigation?.nombre }} {{ v.noClienteNavigation?.apellidos }}</td>
-          <td>{{ v.noVendedorNavigation?.nombre }} {{ v.noVendedorNavigation?.apellidos }}</td>
-          <td>${{ v.precio }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  @if (cargando()) {
+    <div class="text-center py-5 text-muted">
+      <div class="spinner-border text-primary mb-2" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <div>Cargando ventas...</div>
+    </div>
+  } @else {
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>No. Venta</th>
+              <th>Fecha</th>
+              <th>Carro</th>
+              <th>Cliente</th>
+              <th>Vendedor</th>
+              <th>Precio</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of ventas(); track v.noVenta) {
+              <tr>
+                <td class="fw-medium">{{ v.noVenta }}</td>
+                <td class="text-nowrap">{{ v.fecha | date:'shortDate' }}</td>
+                <td>{{ v.noSerieNavigation?.modelo || v.noSerie }}</td>
+                <td>{{ v.noClienteNavigation?.nombre }} {{ v.noClienteNavigation?.apellidos }}</td>
+                <td>{{ v.noVendedorNavigation?.nombre }} {{ v.noVendedorNavigation?.apellidos }}</td>
+                <td class="fw-semibold text-success text-nowrap">
+                  {{ v.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">
+                  No hay ventas registradas.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
 </section>

@@ -1,18 +1,23 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { environment } from '../../environments/environment.development';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Carro } from '../modelos/carro';
 
-
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class CarrosApi {
+  private http = inject(HttpClient);
+  private url = `${environment.apiURL}/Carros`;
 
-    private http = inject(HttpClient);
-    private url = `${environment.apiURL}/carros`;
+  listar(): Observable<Carro[]> {
+    return this.http.get<Carro[]>(`${this.url}/Catalogo`);
+  }
 
-    listar(): Observable<Carro[]> {
-        return this.http.get<Carro[]>(`${this.url}/Catalogo`);
-    }
-
+  obtenerPorSerie(ns: string): Observable<Carro> {
+    return this.http.get<Carro>(`${this.url}/CarroPorNS`, {
+      params: { ns },
+    });
+  }
 }

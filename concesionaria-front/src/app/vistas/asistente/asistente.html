@@ -1,21 +1,57 @@
-<section class="vista">
-  <h1>Asistente con IA</h1>
-  <p>Dime qué carro buscas y te recomiendo de nuestro inventario.</p>
+<section class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 mb-1">
+      <i class="bi bi-robot me-2 text-primary"></i>Asistente con IA
+    </h1>
+    <p class="text-muted mb-0">
+      Dime qué carro buscas y te recomiendo opciones de nuestro inventario.
+    </p>
+  </div>
 
-  <form (ngSubmit)="preguntar()">
-    <label for="mensaje">¿Qué buscas?</label>
-    <textarea id="mensaje" name="mensaje" rows="3" maxlength="500"
-      placeholder="Ej. algo económico para la familia, de menos de 400 mil"
-      [(ngModel)]="mensaje"></textarea>
-    <button type="submit" [disabled]="pensando()">
-      {{ pensando() ? 'Pensando...' : 'Recomiéndame' }}
-    </button>
-  </form>
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <form (ngSubmit)="preguntar()">
+        <label for="mensaje" class="form-label fw-semibold">¿Qué buscas?</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows="3"
+          maxlength="500"
+          class="form-control mb-3"
+          placeholder="Ej. algo económico para la familia, de menos de 400 mil"
+          [(ngModel)]="mensaje"
+        ></textarea>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <small class="text-muted">{{ mensaje.length }}/500 caracteres</small>
+          <button type="submit" class="btn btn-primary" [disabled]="pensando() || !mensaje.trim()">
+            @if (pensando()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Pensando...
+            } @else {
+              <i class="bi bi-sparkles me-1"></i>Recomiéndame
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   @if (error()) {
-    <p class="mensaje">{{ error() }}</p>
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>{{ error() }}</div>
+    </div>
   }
+
   @if (respuesta()) {
-    <div class="respuesta" aria-live="polite">{{ respuesta() }}</div>
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-chat-left-text me-2 text-primary"></i>Recomendación del asistente
+      </div>
+      <div class="card-body" aria-live="polite" style="white-space: pre-line;">
+        {{ respuesta() }}
+      </div>
+    </div>
   }
 </section>

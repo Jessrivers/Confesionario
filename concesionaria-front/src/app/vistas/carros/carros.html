@@ -1,43 +1,123 @@
-<section class="vista">
-  <header class="encabezado">
-    <h1>Catálogo de carros</h1>
-    <p>Revisa los vehículos disponibles y haz clic en ver detalle para conocer más.</p>
-  </header>
-
-  <div class="barra-filtro">
-    <label for="buscarCarro">Buscar modelo:</label>
-    <input id="buscarCarro" name="busqueda" type="text" placeholder="Ej. Corolla, Civic, Versa..."
-      [(ngModel)]="busqueda" />
+<section class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 mb-1">Catálogo de carros y camionetas</h1>
+    <p class="text-muted mb-0">
+      Pulsa un cuadro de marca para filtrar los vehículos en la tabla.
+    </p>
   </div>
 
   @if (error()) {
-    <p class="mensaje">{{ error() }}</p>
+    <div class="alert alert-danger mb-4" role="alert">
+      {{ error() }}
+    </div>
   }
 
-  <table>
-    <thead>
-      <tr>
-        <th>No.</th>
-        <th>Modelo</th>
-        <th>Año</th>
-        <th>Color</th>
-        <th>Precio</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (c of carrosFiltrados(); track c.noSerie) {
-        <tr>
-          <td>{{ c.noSerie }}</td>
-          <td>{{ c.idMarcaNavigation?.nombreMarca }} {{ c.modelo }}</td>
-          <td>{{ c.anio }}</td>
-          <td>{{ c.color }}</td>
-          <td>${{ c.precio }}</td>
-          <td>
-            <a routerLink="/carros/{{ c.noSerie }}" (click)="verDetalle(c)">Ver detalle</a>
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  <!-- Cuadros grandes de marcas -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 text-uppercase text-muted mb-0">Filtrar por marca</h2>
+        @if (marcaSeleccionada() !== null) {
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            (click)="seleccionarMarca(null)"
+          >
+            Ver todas las marcas
+          </button>
+        }
+      </div>
+
+      <div class="row g-3">
+        @for (m of marcas(); track m.id) {
+          <div class="col-6 col-sm-4 col-md-3">
+            <button
+              type="button"
+              class="btn w-100 h-100 p-3 d-flex flex-column align-items-center justify-content-center gap-2 border rounded-3"
+              [class.btn-primary]="marcaSeleccionada() === m.id"
+              [class.btn-outline-secondary]="marcaSeleccionada() !== m.id"
+              (click)="seleccionarMarca(m.id)"
+            >
+              @if (m.logo && !logosRotos()[m.id]) {
+                <img
+                  [src]="m.logo"
+                  [alt]="m.nombreMarca"
+                  class="object-fit-contain"
+                  style="width: 64px; height: 64px;"
+                  (error)="marcarLogoRoto(m.id)"
+                />
+              } @else {
+                <div
+                  class="d-flex align-items-center justify-content-center rounded-circle bg-light text-dark border"
+                  style="width: 64px; height: 64px;"
+                >
+                  <i class="bi bi-shield-check fs-2"></i>
+                </div>
+              }
+              <span class="fw-semibold fs-6 text-center">{{ m.nombreMarca }}</span>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de vehículos filtrados -->
+  @if (cargando()) {
+    <div class="text-center py-5 text-muted">
+      <div class="spinner-border text-primary mb-2" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <div>Cargando vehículos...</div>
+    </div>
+  } @else {
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Serie</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th class="text-end">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (carro of carrosFiltrados(); track carro.noSerie) {
+                <tr>
+                  <td class="fw-semibold">{{ carro.noSerie }}</td>
+                  <td>{{ carro.idMarcaNavigation?.nombreMarca || '—' }}</td>
+                  <td>{{ carro.modelo }}</td>
+                  <td>{{ carro.anio }}</td>
+                  <td>{{ carro.tipo }}</td>
+                  <td class="text-success fw-semibold">
+                    {{ carro.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+                  </td>
+                  <td class="text-end">
+                    <a
+                      [routerLink]="['/carros', carro.noSerie]"
+                      class="btn btn-sm btn-outline-primary"
+                      (click)="guardarCarro(carro)"
+                    >
+                      Detalles
+                    </a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="7" class="text-center text-muted py-4">
+                    No hay vehículos para mostrar con el filtro actual.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
 </section>

@@ -1,16 +1,41 @@
-<section class="vista">
-  <h1>Pago en línea</h1>
+<section class="container py-4">
+  <div class="mb-3">
+    <a routerLink="/carros" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Volver al catálogo
+    </a>
+  </div>
 
-  @if (venta()) {
-    <p>¡Pago recibido! Tu compra quedó registrada.</p>
-    <p><strong>No. de venta:</strong> {{ venta().noVenta }}</p>
-    <p><strong>Carro:</strong> {{ venta().noSerie }}</p>
-    <p><strong>Total:</strong> {{ venta().precio }} MXN</p>
+  <h1 class="h3 mb-4">
+    <i class="bi bi-credit-card-2-front-fill me-2 text-primary"></i>Pago en línea
+  </h1>
+
+  @if (venta(); as v) {
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="alert alert-success d-flex align-items-center" role="alert">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <div>¡Pago recibido! Tu compra quedó registrada.</div>
+        </div>
+
+        <p class="mb-2"><strong>No. de venta:</strong> {{ v.noVenta }}</p>
+        <p class="mb-2"><strong>Carro:</strong> {{ v.noSerie }}</p>
+        <p class="mb-0">
+          <strong>Total:</strong>
+          <span class="text-success fw-semibold">{{ v.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}</span>
+        </p>
+      </div>
+    </div>
   } @else if (error()) {
-    <p>{{ error() }}</p>
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>{{ error() }}</div>
+    </div>
   } @else {
-    <p>Confirmando tu pago...</p>
+    <div class="text-center py-5 text-muted">
+      <div class="spinner-border text-primary mb-2" role="status">
+        <span class="visually-hidden">Confirmando pago...</span>
+      </div>
+      <div>Confirmando tu pago...</div>
+    </div>
   }
-
-  <a routerLink="/carros">← Volver al catálogo</a>
 </section>

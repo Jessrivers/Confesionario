@@ -1,4 +1,3 @@
 export const environment = {
-  production : true,
-  apiURL : 'https://mapaches.com.mx/api'
+  apiURL: 'http://localhost:5169/api',
 };

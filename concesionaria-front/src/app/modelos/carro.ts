@@ -8,6 +8,13 @@ export interface Carro {
   anio: number;
   precio: number;
   idSucursal: number;
-  idMarcaNavigation?: { nombreMarca: string };
-  idSucursalNavigation?: { nombre: string };
+  cilindros?: number;
+  transmision?: string;
+  descripcion?: string | null;
+  idMarcaNavigation?: {
+    nombreMarca: string;
+  };
+  idSucursalNavigation?: {
+    nombre: string;
+  };
 }

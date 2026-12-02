@@ -1,49 +1,91 @@
-<section class="vista">
-  <header class="encabezado">
-    <h1>Comparar carros</h1>
-    <p>Elige dos vehículos para comparar su precio, año y características.</p>
-  </header>
+<section class="container py-4">
+  <div class="mb-4">
+    <h1 class="h3 mb-1">
+      <i class="bi bi-columns-gap me-2 text-primary"></i>Comparar carros
+    </h1>
+    <p class="text-muted mb-0">
+      Elige dos vehículos para comparar su precio, año y características.
+    </p>
+  </div>
 
-  <div class="selectores">
-    <div>
-      <label for="carroUno">Primer carro:</label>
-      <select id="carroUno">
-        <option value="">Selecciona un carro</option>
-      </select>
+  @if (error()) {
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div>{{ error() }}</div>
     </div>
+  }
 
-    <div>
-      <label for="carroDos">Segundo carro:</label>
-      <select id="carroDos">
-        <option value="">Selecciona un carro</option>
-      </select>
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="carroUno" class="form-label fw-semibold">Primer carro</label>
+          <select id="carroUno" name="serieUno" class="form-select" [(ngModel)]="serieUno">
+            <option value="">Selecciona un carro</option>
+            @for (c of carros(); track c.noSerie) {
+              <option [value]="c.noSerie">
+                {{ c.idMarcaNavigation?.nombreMarca }} {{ c.modelo }} ({{ c.anio }})
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label for="carroDos" class="form-label fw-semibold">Segundo carro</label>
+          <select id="carroDos" name="serieDos" class="form-select" [(ngModel)]="serieDos">
+            <option value="">Selecciona un carro</option>
+            @for (c of carros(); track c.noSerie) {
+              <option [value]="c.noSerie">
+                {{ c.idMarcaNavigation?.nombreMarca }} {{ c.modelo }} ({{ c.anio }})
+              </option>
+            }
+          </select>
+        </div>
+      </div>
     </div>
   </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Característica</th>
-        <th>Carro 1</th>
-        <th>Carro 2</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Precio</td>
-        <td>—</td>
-        <td>—</td>
-      </tr>
-      <tr>
-        <td>Año</td>
-        <td>—</td>
-        <td>—</td>
-      </tr>
-      <tr>
-        <td>Color</td>
-        <td>—</td>
-        <td>—</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 25%;">Característica</th>
+            <th style="width: 37.5%;">
+              {{ carroUno() ? (carroUno()!.idMarcaNavigation?.nombreMarca + ' ' + carroUno()!.modelo) : 'Carro 1' }}
+            </th>
+            <th style="width: 37.5%;">
+              {{ carroDos() ? (carroDos()!.idMarcaNavigation?.nombreMarca + ' ' + carroDos()!.modelo) : 'Carro 2' }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fw-semibold">Precio</td>
+            <td class="text-success fw-semibold">
+              {{ carroUno() ? (carroUno()!.precio | currency:'MXN':'symbol-narrow':'1.0-0') : '—' }}
+            </td>
+            <td class="text-success fw-semibold">
+              {{ carroDos() ? (carroDos()!.precio | currency:'MXN':'symbol-narrow':'1.0-0') : '—' }}
+            </td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Año</td>
+            <td>{{ carroUno()?.anio ?? '—' }}</td>
+            <td>{{ carroDos()?.anio ?? '—' }}</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Color</td>
+            <td>{{ carroUno()?.color || '—' }}</td>
+            <td>{{ carroDos()?.color || '—' }}</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold">Tipo</td>
+            <td>{{ carroUno()?.tipo || '—' }}</td>
+            <td>{{ carroDos()?.tipo || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
