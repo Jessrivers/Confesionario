@@ -4,6 +4,7 @@ import { environment } from '../../environments/environment.development';
 import { Observable } from 'rxjs';
 import { Credenciales } from '../modelos/credenciales';
 import { Usuario } from '../modelos/usuario';
+import { Cuenta } from '../modelos/cuenta';
 
 @Service()
 export class AuthApi {
@@ -17,5 +18,13 @@ export class AuthApi {
 
   registro(datos : Credenciales) : Observable<Usuario>{
     return this.http.post<Usuario>(`${this.url}/Registro`, datos);
+  }
+
+  listarCuentas() : Observable<Cuenta[]>{
+    return this.http.get<Cuenta[]>(`${this.url}/Cuentas`);
+  }
+
+  cambiarRol(id : number, rol : string) : Observable<void>{
+    return this.http.put<void>(`${this.url}/CambiarRol?id=${id}&rol=${rol}`, null);
   }
 }

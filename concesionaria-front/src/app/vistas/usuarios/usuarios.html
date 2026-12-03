@@ -1,0 +1,35 @@
+<section class="container py-4">
+  <h1 class="h3 mb-1">Usuarios</h1>
+  <p class="text-muted mb-4">Palomea "Admin" para darle permisos de administrador a una cuenta.</p>
+
+  @if(error()){
+    <div class="alert alert-danger" role="alert">{{ error() }}</div>
+  }
+
+  <table class="table table-striped table-hover align-middle">
+    <thead>
+      <tr>
+        <th>Correo</th>
+        <th>No. Cliente</th>
+        <th>Rol</th>
+        <th class="text-center">Admin</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of cuentas(); track c.id) {
+        <tr>
+          <td>{{ c.correo }}</td>
+          <td>{{ c.noCliente }}</td>
+          <td>{{ c.rol }}</td>
+          <td class="text-center">
+            <input type="checkbox" class="form-check-input"
+              [checked]="c.rol === 'Admin'"
+              [disabled]="c.correo === usuario?.correo"
+              (change)="cambiarRol(c)"
+              [attr.aria-label]="'Admin: ' + c.correo">
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

@@ -68,5 +68,28 @@ namespace ConcesionariaAPI.Controllers
 
             return Ok(new { cuenta.Correo, cuenta.Rol, cuenta.NoCliente });
         }
+
+        [HttpGet("Cuentas")]
+        public async Task<ActionResult<List<Cuentas>>> GetCuentas()
+        {
+            var cuentas = await db.Cuentas.AsNoTracking().ToListAsync();
+            cuentas.ForEach(c => c.PasswordHash = "");
+            return cuentas;
+        }
+
+        [HttpPut("CambiarRol")]
+        public async Task<IActionResult> CambiarRol(int id, string rol)
+        {
+            if (rol != "Admin" && rol != "Cliente")
+                return BadRequest("El rol debe ser Admin o Cliente");
+
+            var cuenta = await db.Cuentas.FindAsync(id);
+            if (cuenta is null)
+                return NotFound();
+
+            cuenta.Rol = rol;
+            await db.SaveChangesAsync();
+            return NoContent();
+        }
     }
 }

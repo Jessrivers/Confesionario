@@ -7,6 +7,7 @@ import { Cotizaciones } from './vistas/cotizaciones/cotizaciones';
 import { Ubicacion } from './vistas/ubicacion/ubicacion';
 import { Login } from './vistas/login/login';
 import { AgregarCarro } from './vistas/agregar-carro/agregar-carro';
+import { Usuarios } from './vistas/usuarios/usuarios';
 
 import { PanelAdmin } from './vistas/panel-admin/panel-admin';
 import { Marcas } from './vistas/marcas/marcas';
@@ -35,5 +36,6 @@ export const routes: Routes = [
   { path: 'asistente', component: Asistente },
   { path: 'login', component: Login },
   { path: 'agregar-carro', component: AgregarCarro },
+  { path: 'usuarios', component: Usuarios },
   { path: '**', redirectTo: 'inicio' },
 ];
