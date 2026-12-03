@@ -1,18 +1,17 @@
-<section class="container py-4">
-  <h1 class="h3 mb-1">Usuarios</h1>
-  <p class="text-muted mb-4">Palomea "Admin" para darle permisos de administrador a una cuenta.</p>
+<div class="container py-4">
+  <h1 class="h3 mb-4">Usuarios</h1>
 
-  @if(error()){
+  @if (error()) {
     <div class="alert alert-danger" role="alert">{{ error() }}</div>
   }
 
   <table class="table table-striped table-hover align-middle">
-    <thead>
+    <thead class="table-light">
       <tr>
         <th>Correo</th>
         <th>No. Cliente</th>
         <th>Rol</th>
-        <th class="text-center">Admin</th>
+        <th>Admin</th>
       </tr>
     </thead>
     <tbody>
@@ -21,15 +20,21 @@
           <td>{{ c.correo }}</td>
           <td>{{ c.noCliente }}</td>
           <td>{{ c.rol }}</td>
-          <td class="text-center">
-            <input type="checkbox" class="form-check-input"
+          <td>
+            <input
+              type="checkbox"
               [checked]="c.rol === 'Admin'"
               [disabled]="c.correo === usuario?.correo"
               (change)="cambiarRol(c)"
-              [attr.aria-label]="'Admin: ' + c.correo">
+            />
+            {{ c.rol === 'Admin' ? 'Sí' : 'No' }}
           </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="text-center text-muted">No hay cuentas registradas</td>
         </tr>
       }
     </tbody>
   </table>
-</section>
+</div>
